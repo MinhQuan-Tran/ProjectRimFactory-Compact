@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PRF's I/O port defs have no Name attribute, so they can't be used as parents.
+  Patches run before def inheritance is resolved, so adding a Name here lets the
+  wall versions inherit everything (and stay in sync when PRF updates them).
+-->
+<Patch>
+  <Operation Class="PatchOperationAttributeAdd">
+    <xpath>Defs/ThingDef[defName="PRF_IOPort_I"]</xpath>
+    <attribute>Name</attribute>
+    <value>PRFC_IOPort_I_Parent</value>
+  </Operation>
+  <Operation Class="PatchOperationAttributeAdd">
+    <xpath>Defs/ThingDef[defName="PRF_IOPort_II"]</xpath>
+    <attribute>Name</attribute>
+    <value>PRFC_IOPort_II_Parent</value>
+  </Operation>
+</Patch>

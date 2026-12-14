@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Compact (1x1) digital storage unit. Inherits PRF's DSU (see Patches/PRF_DSU_Name.xml), so the
+    recipe, stats and storage settings always match PRF's. Capacity is set at startup from PRF's
+    DSU limit x the ratio in this mod's settings (default 50%); the limit below is replaced then.
+    Linked graphic: joins up with its modules (shared link flag Custom7).
+  -->
+  <ThingDef ParentName="PRFC_DSU_Parent">
+    <defName>PRFC_CompactDSU</defName>
+    <label>compact digital storage unit</label>
+    <description>A single-tile version of the digital storage unit. It holds a share of a normal unit's stacks (half by default, set in the mod settings) and uses 10 W of power per stack.\n\nUpgrade modules built against its sides, or against a module already attached to it, add new functions. Several units can be linked into a storage network, so an I/O port bound to any of them reaches all of their items. Goods bought from orbital traders are delivered straight into a powered unit with room.</description>
+    <thingClass>ProjectRimFactoryCompact.Building_CompactDSU</thingClass>
+    <graphicData Inherit="False">
+      <texPath>PRFC/CompactDSU/CompactDSU_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <linkType>Basic</linkType>
+      <linkFlags>
+        <li>Custom7</li>
+      </linkFlags>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/CompactDSU_Icon</uiIconPath>
+    <uiIconScale>1</uiIconScale>
+    <size>(1,1)</size>
+    <building>
+      <!-- Storage building: carries its storage settings from blueprint to frame to building
+           (without it RimWorld 1.6+ errors when the frame is finished). -->
+      <blueprintClass>Blueprint_Storage</blueprintClass>
+    </building>
+    <researchPrerequisites Inherit="False">
+      <li>PRFC_CompactStorage</li>
+    </researchPrerequisites>
+  </ThingDef>
+</Defs>

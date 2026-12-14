@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Follows PRF's storage research in its Automation tab. -->
+  <ResearchProjectDef>
+    <defName>PRFC_CompactStorage</defName>
+    <label>compact holographic storage</label>
+    <description>Shrinks holographic storage down to a single tile. Unlocks the compact digital storage unit and its upgrade modules, and lets compact units be linked into storage networks.</description>
+    <tab>Automation</tab>
+    <techLevel>Spacer</techLevel>
+    <baseCost>3000</baseCost>
+    <researchViewX>10.5</researchViewX>
+    <researchViewY>1.9</researchViewY>
+    <prerequisites>
+      <li>PRF_StorageIO_II</li>
+      <li>BasicGravtech</li>
+    </prerequisites>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+  </ResearchProjectDef>
+</Defs>

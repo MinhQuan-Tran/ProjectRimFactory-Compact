@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Mod settings -->
+  <PRFC_Settings_Category>Project RimFactory - Compact</PRFC_Settings_Category>
+  <PRFC_Settings_Capacity>Compact DSU capacity: {0} of PRF's DSU limit ({1} stacks) = {2} stacks</PRFC_Settings_Capacity>
+  <PRFC_Settings_CapacityDesc>Follows PRF's own DSU limit setting. Changes apply to every compact DSU straight away. If a unit holds more than the new limit, nothing is thrown out; it just stops taking new items until it is below the limit.</PRFC_Settings_CapacityDesc>
+  <PRFC_Settings_Animate>Animate compact DSU modules</PRFC_Settings_Animate>
+  <PRFC_Settings_AnimateDesc>Power core arrows and cryo fans turn while their unit is working, and the repair nanites' gear turns while they repair. Turn off to keep every module still; they look the same, just without the movement.</PRFC_Settings_AnimateDesc>
+
+  <!-- Modules -->
+  <PRFC_Tier>Mk {0}</PRFC_Tier>
+  <PRFC_Module_NotConnected>Not attached to a compact storage unit.</PRFC_Module_NotConnected>
+  <PRFC_Module_LinkedTo>Attached to {0}.</PRFC_Module_LinkedTo>
+  <PRFC_Module_Inactive>Inactive: {0} already has a module of this type.</PRFC_Module_Inactive>
+  <PRFC_Module_ChoiceUnreachable>Set to attach to {0}, but no longer touches its machine, so it attaches to the nearest unit.</PRFC_Module_ChoiceUnreachable>
+  <PRFC_Module_LinkTo>Attach to unit</PRFC_Module_LinkTo>
+  <PRFC_Module_LinkToDesc>Choose which compact storage unit this module attaches to, when it touches more than one machine. It can attach to a unit it touches, or to the unit of a machine it touches.</PRFC_Module_LinkToDesc>
+  <PRFC_Module_LinkNearest>Nearest unit (automatic)</PRFC_Module_LinkNearest>
+  <PRFC_Module_LinkUnit>{0} ({1})</PRFC_Module_LinkUnit>
+  <PRFC_Module_LinkCurrent>(current)</PRFC_Module_LinkCurrent>
+  <PRFC_Dir_N>north</PRFC_Dir_N>
+  <PRFC_Dir_S>south</PRFC_Dir_S>
+  <PRFC_Dir_E>east</PRFC_Dir_E>
+  <PRFC_Dir_W>west</PRFC_Dir_W>
+  <PRFC_Dir_NE>north-east</PRFC_Dir_NE>
+  <PRFC_Dir_NW>north-west</PRFC_Dir_NW>
+  <PRFC_Dir_SE>south-east</PRFC_Dir_SE>
+  <PRFC_Dir_SW>south-west</PRFC_Dir_SW>
+  <PRFC_Dir_Here>here</PRFC_Dir_Here>
+  <!-- Repair nanites inspect line: the one item being repaired, and how many are waiting -->
+  <PRFC_Nanites_Stats>{0} HP/hour, +{1} W while repairing</PRFC_Nanites_Stats>
+  <PRFC_Nanites_Repairing>Repairing: {0} at {1}</PRFC_Nanites_Repairing>
+  <PRFC_Nanites_WithHelpers>{0}, with {1} other module(s)</PRFC_Nanites_WithHelpers>
+  <PRFC_Nanites_Waiting>{0}; {1} more waiting</PRFC_Nanites_Waiting>
+  <PRFC_Nanites_Idle>Nothing to repair.</PRFC_Nanites_Idle>
+  <PRFC_Nanites_NoPower>Repairs paused: no power.</PRFC_Nanites_NoPower>
+  <PRFC_Nanites_Choose>Choose repair</PRFC_Nanites_Choose>
+  <PRFC_Nanites_ChooseDesc>Choose which stored item this module repairs. It switches to it straight away and keeps at it until it is fully repaired, then goes back to choosing by itself.\n\nEach nanites module on a unit repairs its own item. Pick the same item for several selected modules to repair it faster.</PRFC_Nanites_ChooseDesc>
+  <PRFC_Nanites_Option>{0} at {1}</PRFC_Nanites_Option>
+  <PRFC_Nanites_OptionCurrent>{0} - {1} module(s) repairing</PRFC_Nanites_OptionCurrent>
+  <PRFC_Effect_PowerCell>Stored stacks use {0} less power</PRFC_Effect_PowerCell>
+  <PRFC_Effect_PowerCellFree>Unit and modules need no power, even in outages and solar flares</PRFC_Effect_PowerCellFree>
+  <PRFC_Effect_Nanites>{0} HP/hour, +{1} W while repairing</PRFC_Effect_Nanites>
+  <PRFC_Effect_Cryo>No rotting or wastepack dissolving, +{0} W</PRFC_Effect_Cryo>
+  <PRFC_Effect_CryoSterile>No rotting, wastepack dissolving or food poisoning, +{0} W</PRFC_Effect_CryoSterile>
+
+  <PRFC_Upgrade>Upgrade to {0}</PRFC_Upgrade>
+  <PRFC_UpgradeDesc>Upgrade to {0}\n{1}\n\nCost: {2}</PRFC_UpgradeDesc>
+  <!-- Upgrade button: what changes ({0} = current tier, {1} = next tier) -->
+  <PRFC_Change_PowerCell>Power per stored stack: {0} → {1}</PRFC_Change_PowerCell>
+  <PRFC_Change_PowerCellFree>Power per stored stack: {0} → none. The unit and its modules don't need power at all, even during outages and solar flares.</PRFC_Change_PowerCellFree>
+  <PRFC_Change_Nanites>Repair: {0} → {1} of max HP per hour</PRFC_Change_Nanites>
+  <PRFC_Change_PowerWhileRepairing>Power while repairing: +{0} W → +{1} W</PRFC_Change_PowerWhileRepairing>
+  <PRFC_Change_CryoSterile>Adds: stored meals can't cause food poisoning</PRFC_Change_CryoSterile>
+  <PRFC_Change_Power>Power: +{0} W → +{1} W</PRFC_Change_Power>
+  <PRFC_UpgradeNeedsResearch>Needs research.</PRFC_UpgradeNeedsResearch>
+  <PRFC_UpgradePending>An upgrade is already planned here.</PRFC_UpgradePending>
+  <PRFC_UpgradeBlocked>Can't place the upgrade here.</PRFC_UpgradeBlocked>
+
+  <!-- Compact DSU -->
+  <PRFC_Inspect_Network>Storage network: {0} ({1} units, {2} / {3} stacks)</PRFC_Inspect_Network>
+  <PRFC_Inspect_SelfPowered>Self-powered: needs no power connection.</PRFC_Inspect_SelfPowered>
+  <PRFC_ITab_Network>Network {0}: {1} / {2} stacks ({3} selected)</PRFC_ITab_Network>
+
+  <!-- Storage networks -->
+  <PRFC_Network_Link>Link to network</PRFC_Network_Link>
+  <PRFC_Network_LinkDesc>Join a storage network, or start a new one. An I/O port bound to any unit in a network can reach the items in every unit of that network.</PRFC_Network_LinkDesc>
+  <PRFC_Network_Join>Join {0} ({1} units)</PRFC_Network_Join>
+  <PRFC_Network_New>New network...</PRFC_Network_New>
+  <PRFC_Network_DefaultName>Network {0}</PRFC_Network_DefaultName>
+  <PRFC_Network_Rename>Rename network</PRFC_Network_Rename>
+  <PRFC_Network_RenameDesc>Rename the network {0} (for all of its units).</PRFC_Network_RenameDesc>
+  <PRFC_Network_Leave>Leave network</PRFC_Network_Leave>
+  <PRFC_Network_LeaveDesc>Remove this unit from the network {0}.</PRFC_Network_LeaveDesc>
+  <PRFC_Network_NamePrompt>Network name:</PRFC_Network_NamePrompt>
+  <PRFC_Network_NameEmpty>The name can't be empty.</PRFC_Network_NameEmpty>
+  <PRFC_NoStorageOnWallPort>Can't build storage on a wall I/O port's tile.</PRFC_NoStorageOnWallPort>
+  <PRFC_NoWallPortOnStorage>Can't place a wall I/O port on a tile that already has storage.</PRFC_NoWallPortOnStorage>
+  <PRFC_WallPort_BeltBusy>The conveyor belt in front of the wall port is busy.</PRFC_WallPort_BeltBusy>
+  <PRFC_Port_NetworkOption>{0} (storage network, {1} units)</PRFC_Port_NetworkOption>
+  <PRFC_Port_BoundNetwork>{0} (storage network)</PRFC_Port_BoundNetwork>
+  <PRFC_Network_NameTaken>There is already a network called {0} on this map.</PRFC_Network_NameTaken>
+
+</LanguageData>

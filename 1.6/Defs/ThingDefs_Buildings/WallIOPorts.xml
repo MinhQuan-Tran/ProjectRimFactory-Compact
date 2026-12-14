@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Wall-mounted I/O ports, using the same system as the core wall lamp and the
+    Replimat Wall Terminal: the port stands on the floor tile next to a wall,
+    its rotation points at that wall, and its art is drawn 0.9 tiles toward it.
+
+    Because the port's own tile is the floor tile, PRF's I/O port code works
+    unchanged (no C# needed): pawns, conveyors and pullers use that tile.
+
+    hasInteractionCell (no offset) = the port's own tile is its interaction spot,
+    so it can only be placed where that tile is free, and nothing that would
+    block it can be built there later.
+
+    Costs and research are inherited from PRF's I/O ports unchanged, so they
+    match the originals (including how PRF's Lite Mode adjusts them).
+  -->
+
+  <!--============================== Wall I/O Port ==============================-->
+  <ThingDef ParentName="PRFC_IOPort_I_Parent">
+    <defName>PRFC_WallIOPort_I</defName>
+    <label>wall I/O port</label>
+    <description>An I/O port mounted on a wall. It works like a normal I/O port on the tile in front of the wall, but pawns can walk over that tile freely.\n\nRequires a wall behind it and a free tile in front.</description>
+    <rotatable>true</rotatable>
+    <graphicData>
+      <texPath>PRFC/WallIOPort/WallIOPort</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawOffsetNorth>(0,0,0.9)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,-0.9)</drawOffsetSouth>
+      <drawOffsetWest>(-0.9,0,0)</drawOffsetWest>
+      <drawOffsetEast>(0.9,0,0)</drawOffsetEast>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <terrainAffordanceNeeded IsNull="True" />
+    <hasInteractionCell>true</hasInteractionCell>
+    <overrideMinifiedRot>North</overrideMinifiedRot>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+      <!-- Storage buildings need this blueprint class so their storage settings carry over to the
+           frame; without it RimWorld 1.6+ errors when the frame is finished (PRF's own def lacks it). -->
+      <blueprintClass>Blueprint_Storage</blueprintClass>
+    </building>
+    <placeWorkers>
+      <li>Placeworker_AttachedToWall</li>
+      <li>ProjectRimFactoryCompact.PlaceWorker_NoStorageUnderWallPort</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!--============================== Wall Advanced I/O Port ==============================-->
+  <ThingDef ParentName="PRFC_IOPort_II_Parent">
+    <defName>PRFC_WallIOPort_II</defName>
+    <label>wall advanced I/O port</label>
+    <description>An advanced I/O port mounted on a wall. Pawns can request any item from the linked digital storage unit, and it is delivered to the tile in front of the wall.\n\nRequires a wall behind it and a free tile in front.</description>
+    <rotatable>true</rotatable>
+    <graphicData>
+      <texPath>PRFC/WallIOPort/WallAdvancedIOPort</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawOffsetNorth>(0,0,0.9)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,-0.9)</drawOffsetSouth>
+      <drawOffsetWest>(-0.9,0,0)</drawOffsetWest>
+      <drawOffsetEast>(0.9,0,0)</drawOffsetEast>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <terrainAffordanceNeeded IsNull="True" />
+    <hasInteractionCell>true</hasInteractionCell>
+    <overrideMinifiedRot>North</overrideMinifiedRot>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+      <!-- Storage buildings need this blueprint class so their storage settings carry over to the
+           frame; without it RimWorld 1.6+ errors when the frame is finished (PRF's own def lacks it). -->
+      <blueprintClass>Blueprint_Storage</blueprintClass>
+    </building>
+    <placeWorkers>
+      <li>Placeworker_AttachedToWall</li>
+      <li>ProjectRimFactoryCompact.PlaceWorker_NoStorageUnderWallPort</li>
+    </placeWorkers>
+  </ThingDef>
+
+</Defs>

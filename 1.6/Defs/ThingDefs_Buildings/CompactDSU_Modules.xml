@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Compact DSU upgrade modules. Each tier is its own def; all tiers of a type share a replace tag,
+    so the module's "Upgrade" button places the next tier's blueprint on it and pawns build it
+    straight over the old one (vanilla replace system). Only Mk I appears in the architect menu.
+    A module links to a compact DSU by touching it, or a module already linked to it, on a side.
+    The power core and cryo modules have moving parts drawn in code over their atlas (the atlas leaves them
+    out): the power core's arrows and the cryo fan spin while the unit works.
+    animParts: texture, speed in degrees per tick (+ clockwise, 0 = still; multiples of 0.025), and the
+    pivot's offset from the tile centre in tiles (x right, y up), printed by make_compact.py.
+    Repair nanites: a scanner screen showing the item being repaired (screen: the parts drawn in code and
+    where they go, tiles from the tile centre, y up; make_compact.py prints these blocks).
+    Tier numbers: power core -25/50/75% power per stack, Mk IV needs no power at all (whole group); nanites 1-4% HP/h (+50 W while repairing); cryo 200 W, Mk II 250 W.
+  -->
+  <!-- One architect button per module type, holding all of its tiers. Tiers above Mk I are hidden
+       outside god mode (Patch_DesignatorBuild_Visible), so normally each shows just its Mk I; the
+       compact DSU's own build buttons reuse these. -->
+  <DesignatorDropdownGroupDef>
+    <defName>PRFC_PowerCoreModules</defName>
+  </DesignatorDropdownGroupDef>
+  <DesignatorDropdownGroupDef>
+    <defName>PRFC_RepairNanitesModules</defName>
+  </DesignatorDropdownGroupDef>
+  <DesignatorDropdownGroupDef>
+    <defName>PRFC_CryoModules</defName>
+  </DesignatorDropdownGroupDef>
+
+  <ThingDef Name="PRFC_DSUModuleBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>ProjectRimFactoryCompact.Building_DSUModule</thingClass>
+    <!-- Every tier needs a designation category, or RimWorld makes no blueprint/frame for it and the
+         Upgrade button can't place one. Mk II+ are hidden from the architect menu in code
+         (Patch_DesignatorBuild_Visible; shown in god mode, for testing), not with canGenerateDefaultDesignator=false: Ideology reads
+         that flag as "ideoligion building" and then only some ideoligions' members may build it. -->
+    <designationCategory>Industrial</designationCategory>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <linkType>Basic</linkType>
+      <linkFlags>
+        <li>Custom7</li>
+      </linkFlags>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>70</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Never</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>   <!-- moving part drawn every frame -->
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructMetal</constructEffect>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <!-- Uninstallable like the unit itself, so modules can be moved; the chain re-links on its own. -->
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Mass>15</Mass>
+      <Flammability>0.2</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <researchPrerequisites>
+      <li>PRFC_CompactStorage</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- ==================== power core module ==================== -->
+  <ThingDef ParentName="PRFC_DSUModuleBase">
+    <defName>PRFC_DSUModule_PowerCore_MkI</defName>
+    <designatorDropdown>PRFC_PowerCoreModules</designatorDropdown>
+    <label>power core module (Mk I)</label>
+    <description>Cuts the power its compact storage unit draws for each stored stack. At Mk IV the unit needs no power at all.\n\nTier I of IV. Select a built module to upgrade it in place.</description>
+    <graphicData>
+      <texPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk1_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk1_Icon</uiIconPath>
+    <replaceTags>
+      <li>PRFC_PowerCoreModule</li>
+    </replaceTags>
+    <costList>
+      <PRF_MachineFrame_I>1</PRF_MachineFrame_I>
+      <PRF_ElectronicChip_I>1</PRF_ElectronicChip_I>
+      <Steel>50</Steel>
+    </costList>
+    <modExtensions>
+      <li Class="ProjectRimFactoryCompact.DefModExtension_DSUModule">
+        <moduleType>PowerCell</moduleType>
+        <tier>1</tier>
+        <animParts>
+          <li><texPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk1_Arrows</texPath><speed>1.5</speed><offset>(0, 0)</offset></li>
+        </animParts>
+        <nextTier>PRFC_DSUModule_PowerCore_MkII</nextTier>
+        <powerReduction>0.25</powerReduction>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PRFC_DSUModuleBase">
+    <defName>PRFC_DSUModule_PowerCore_MkII</defName>
+    <designatorDropdown>PRFC_PowerCoreModules</designatorDropdown>
+    <label>power core module (Mk II)</label>
+    <description>Cuts the power its compact storage unit draws for each stored stack.\n\nTier II of IV. Select a built module to upgrade it in place.</description>
+    <graphicData>
+      <texPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk2_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk2_Icon</uiIconPath>
+    <replaceTags>
+      <li>PRFC_PowerCoreModule</li>
+    </replaceTags>
+    <costList>
+      <PRF_MachineFrame_II>1</PRF_MachineFrame_II>
+      <PRF_ElectronicChip_I>1</PRF_ElectronicChip_I>
+      <Plasteel>40</Plasteel>
+    </costList>
+    <modExtensions>
+      <li Class="ProjectRimFactoryCompact.DefModExtension_DSUModule">
+        <moduleType>PowerCell</moduleType>
+        <tier>2</tier>
+        <animParts>
+          <li><texPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk2_Arrows</texPath><speed>1.5</speed><offset>(0, 0)</offset></li>
+        </animParts>
+        <nextTier>PRFC_DSUModule_PowerCore_MkIII</nextTier>
+        <powerReduction>0.5</powerReduction>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PRFC_DSUModuleBase">
+    <defName>PRFC_DSUModule_PowerCore_MkIII</defName>
+    <designatorDropdown>PRFC_PowerCoreModules</designatorDropdown>
+    <label>power core module (Mk III)</label>
+    <description>Cuts the power its compact storage unit draws for each stored stack.\n\nTier III of IV. Select a built module to upgrade it in place.</description>
+    <graphicData>
+      <texPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk3_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk3_Icon</uiIconPath>
+    <replaceTags>
+      <li>PRFC_PowerCoreModule</li>
+    </replaceTags>
+    <costList>
+      <PRF_MachineFrame_II>1</PRF_MachineFrame_II>
+      <PRF_ElectronicChip_II>1</PRF_ElectronicChip_II>
+      <Plasteel>60</Plasteel>
+    </costList>
+    <modExtensions>
+      <li Class="ProjectRimFactoryCompact.DefModExtension_DSUModule">
+        <moduleType>PowerCell</moduleType>
+        <tier>3</tier>
+        <animParts>
+          <li><texPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk3_Arrows</texPath><speed>1.5</speed><offset>(0, 0)</offset></li>
+        </animParts>
+        <nextTier>PRFC_DSUModule_PowerCore_MkIV</nextTier>
+        <powerReduction>0.75</powerReduction>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PRFC_DSUModuleBase">
+    <defName>PRFC_DSUModule_PowerCore_MkIV</defName>
+    <designatorDropdown>PRFC_PowerCoreModules</designatorDropdown>
+    <label>power core module (Mk IV)</label>
+    <description>Powers its compact storage unit and the unit's other modules by itself: they need no power connection and keep working through power outages and solar flares.\n\nTier IV of IV.</description>
+    <graphicData>
+      <texPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk4_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk4_Icon</uiIconPath>
+    <replaceTags>
+      <li>PRFC_PowerCoreModule</li>
+    </replaceTags>
+    <costList>
+      <PRF_MachineFrame_III>1</PRF_MachineFrame_III>
+      <PRF_ElectronicChip_II>2</PRF_ElectronicChip_II>
+      <Plasteel>80</Plasteel>
+      <Uranium>40</Uranium>
+    </costList>
+    <modExtensions>
+      <li Class="ProjectRimFactoryCompact.DefModExtension_DSUModule">
+        <moduleType>PowerCell</moduleType>
+        <tier>4</tier>
+        <animParts>
+          <li><texPath>PRFC/CompactDSU/Modules/CompactDSU_PowerCore_Mk4_Arrows</texPath><speed>1.5</speed><offset>(0, 0)</offset></li>
+        </animParts>
+        <powerReduction>1.0</powerReduction>
+        <selfPowered>true</selfPowered>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ==================== repair nanites module ==================== -->
+  <ThingDef ParentName="PRFC_DSUModuleBase">
+    <defName>PRFC_DSUModule_RepairNanites_MkI</defName>
+    <designatorDropdown>PRFC_RepairNanitesModules</designatorDropdown>
+    <label>repair nanites module (Mk I)</label>
+    <description>Slowly repairs damaged items stored in the compact storage unit it is attached to, one at a time, starting with the most damaged. Several can work on one unit, each on its own item. Draws extra power only while repairing.\n\nTier I of IV. Select a built module to upgrade it in place.</description>
+    <graphicData>
+      <texPath>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk1_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk1_Icon</uiIconPath>
+    <replaceTags>
+      <li>PRFC_NanitesModule</li>
+    </replaceTags>
+    <costList>
+      <PRF_RoboticArm>1</PRF_RoboticArm>
+      <PRF_ElectronicChip_I>1</PRF_ElectronicChip_I>
+      <Steel>40</Steel>
+    </costList>
+    <modExtensions>
+      <li Class="ProjectRimFactoryCompact.DefModExtension_DSUModule">
+        <moduleType>Nanites</moduleType>
+        <tier>1</tier>
+        <screen>
+          <texPrefix>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk1_</texPrefix>
+          <screenMin>(-0.2562, -0.3)</screenMin>
+          <screenMax>(0.3, 0.3)</screenMax>
+          <railX><li>-0.2812</li></railX>
+          <railWidth>0.0375</railWidth>
+          <parkY>-0.2625</parkY>
+          <itemSize>0.392</itemSize>
+          <idleSize>0.7</idleSize>
+          <headSize>0.2125</headSize>
+          <lineHeight>0.0625</lineHeight>
+          <lineInset>0.0125</lineInset>
+          <washLength>0.0</washLength>
+        </screen>
+        <nextTier>PRFC_DSUModule_RepairNanites_MkII</nextTier>
+        <repairPerHour>0.01</repairPerHour>
+        <extraPower>50</extraPower>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PRFC_DSUModuleBase">
+    <defName>PRFC_DSUModule_RepairNanites_MkII</defName>
+    <designatorDropdown>PRFC_RepairNanitesModules</designatorDropdown>
+    <label>repair nanites module (Mk II)</label>
+    <description>Slowly repairs damaged items stored in the compact storage unit it is attached to, one at a time, starting with the most damaged. Several can work on one unit, each on its own item. Draws extra power only while repairing.\n\nTier II of IV. Select a built module to upgrade it in place.</description>
+    <graphicData>
+      <texPath>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk2_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk2_Icon</uiIconPath>
+    <replaceTags>
+      <li>PRFC_NanitesModule</li>
+    </replaceTags>
+    <costList>
+      <PRF_RoboticArm>2</PRF_RoboticArm>
+      <PRF_ElectronicChip_I>1</PRF_ElectronicChip_I>
+      <Plasteel>40</Plasteel>
+    </costList>
+    <modExtensions>
+      <li Class="ProjectRimFactoryCompact.DefModExtension_DSUModule">
+        <moduleType>Nanites</moduleType>
+        <tier>2</tier>
+        <screen>
+          <texPrefix>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk2_</texPrefix>
+          <screenMin>(-0.2625, -0.3187)</screenMin>
+          <screenMax>(0.2625, 0.3187)</screenMax>
+          <railX><li>-0.2938</li><li>0.2938</li></railX>
+          <railWidth>0.05</railWidth>
+          <parkY>-0.2812</parkY>
+          <itemSize>0.392</itemSize>
+          <idleSize>0.7</idleSize>
+          <headSize>0.2125</headSize>
+          <lineHeight>0.0625</lineHeight>
+          <lineInset>0.0125</lineInset>
+          <washLength>0.1875</washLength>
+        </screen>
+        <nextTier>PRFC_DSUModule_RepairNanites_MkIII</nextTier>
+        <repairPerHour>0.02</repairPerHour>
+        <extraPower>50</extraPower>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PRFC_DSUModuleBase">
+    <defName>PRFC_DSUModule_RepairNanites_MkIII</defName>
+    <designatorDropdown>PRFC_RepairNanitesModules</designatorDropdown>
+    <label>repair nanites module (Mk III)</label>
+    <description>Slowly repairs damaged items stored in the compact storage unit it is attached to, one at a time, starting with the most damaged. Several can work on one unit, each on its own item. Draws extra power only while repairing.\n\nTier III of IV. Select a built module to upgrade it in place.</description>
+    <graphicData>
+      <texPath>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk3_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk3_Icon</uiIconPath>
+    <replaceTags>
+      <li>PRFC_NanitesModule</li>
+    </replaceTags>
+    <costList>
+      <PRF_RoboticArm>2</PRF_RoboticArm>
+      <PRF_ElectronicChip_II>1</PRF_ElectronicChip_II>
+      <Plasteel>60</Plasteel>
+    </costList>
+    <modExtensions>
+      <li Class="ProjectRimFactoryCompact.DefModExtension_DSUModule">
+        <moduleType>Nanites</moduleType>
+        <tier>3</tier>
+        <screen>
+          <texPrefix>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk3_</texPrefix>
+          <screenMin>(-0.2562, -0.325)</screenMin>
+          <screenMax>(0.2562, 0.325)</screenMax>
+          <railX><li>-0.2938</li><li>0.2938</li></railX>
+          <railWidth>0.0625</railWidth>
+          <parkY>-0.2875</parkY>
+          <itemSize>0.392</itemSize>
+          <idleSize>0.7</idleSize>
+          <headSize>0.2125</headSize>
+          <lineHeight>0.0625</lineHeight>
+          <lineInset>0.0125</lineInset>
+          <washLength>0.3125</washLength>
+          <coneSize>(0.21, 0.125)</coneSize>
+        </screen>
+        <nextTier>PRFC_DSUModule_RepairNanites_MkIV</nextTier>
+        <repairPerHour>0.03</repairPerHour>
+        <extraPower>50</extraPower>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PRFC_DSUModuleBase">
+    <defName>PRFC_DSUModule_RepairNanites_MkIV</defName>
+    <designatorDropdown>PRFC_RepairNanitesModules</designatorDropdown>
+    <label>repair nanites module (Mk IV)</label>
+    <description>Slowly repairs damaged items stored in the compact storage unit it is attached to, one at a time, starting with the most damaged. Several can work on one unit, each on its own item. Draws extra power only while repairing.\n\nTier IV of IV.</description>
+    <graphicData>
+      <texPath>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk4_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk4_Icon</uiIconPath>
+    <replaceTags>
+      <li>PRFC_NanitesModule</li>
+    </replaceTags>
+    <costList>
+      <PRF_RoboticArm>4</PRF_RoboticArm>
+      <PRF_ElectronicChip_II>2</PRF_ElectronicChip_II>
+      <Plasteel>80</Plasteel>
+      <Gold>25</Gold>
+    </costList>
+    <modExtensions>
+      <li Class="ProjectRimFactoryCompact.DefModExtension_DSUModule">
+        <moduleType>Nanites</moduleType>
+        <tier>4</tier>
+        <screen>
+          <texPrefix>PRFC/CompactDSU/Modules/CompactDSU_RepairNanites_Mk4_</texPrefix>
+          <screenMin>(-0.2625, -0.2875)</screenMin>
+          <screenMax>(0.2625, 0.2875)</screenMax>
+          <railX><li>-0.3</li><li>0.3</li></railX>
+          <railWidth>0.0625</railWidth>
+          <parkY>-0.2938</parkY>
+          <itemSize>0.392</itemSize>
+          <idleSize>0.7</idleSize>
+          <headSize>0.2125</headSize>
+          <lineHeight>0.0625</lineHeight>
+          <lineInset>0.0125</lineInset>
+          <washLength>0.5</washLength>
+          <coneSize>(0.21, 0.225)</coneSize>
+        </screen>
+        <repairPerHour>0.04</repairPerHour>
+        <extraPower>50</extraPower>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ==================== cryo module ==================== -->
+  <ThingDef ParentName="PRFC_DSUModuleBase">
+    <defName>PRFC_DSUModule_Cryo_MkI</defName>
+    <designatorDropdown>PRFC_CryoModules</designatorDropdown>
+    <label>cryo module (Mk I)</label>
+    <description>Keeps items stored in the compact storage unit it is attached to from rotting, and stops stored wastepacks from dissolving.\n\nTier I of II. Select a built module to upgrade it in place.</description>
+    <graphicData>
+      <texPath>PRFC/CompactDSU/Modules/CompactDSU_Cryo_Mk1_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/Modules/CompactDSU_Cryo_Mk1_Icon</uiIconPath>
+    <replaceTags>
+      <li>PRFC_CryoModule</li>
+    </replaceTags>
+    <costList>
+      <PRF_MachineFrame_I>1</PRF_MachineFrame_I>
+      <Steel>60</Steel>
+    </costList>
+    <modExtensions>
+      <li Class="ProjectRimFactoryCompact.DefModExtension_DSUModule">
+        <moduleType>Cryo</moduleType>
+        <tier>1</tier>
+        <animParts>
+          <li><texPath>PRFC/CompactDSU/Modules/CompactDSU_Cryo_Mk1_Fan</texPath><speed>5</speed><offset>(-0.0781, -0.1031)</offset></li>
+          <li><texPath>PRFC/CompactDSU/Modules/CompactDSU_Cryo_Mk1_FanGrille</texPath><speed>0</speed><offset>(-0.0781, -0.1031)</offset></li>
+        </animParts>
+        <nextTier>PRFC_DSUModule_Cryo_MkII</nextTier>
+        <extraPower>200</extraPower>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PRFC_DSUModuleBase">
+    <defName>PRFC_DSUModule_Cryo_MkII</defName>
+    <designatorDropdown>PRFC_CryoModules</designatorDropdown>
+    <label>cryo module (Mk II)</label>
+    <description>Keeps items stored in the compact storage unit it is attached to from rotting, and stops stored wastepacks from dissolving. Its UV steriliser also removes any chance of food poisoning from stored meals.\n\nTier II of II.</description>
+    <graphicData>
+      <texPath>PRFC/CompactDSU/Modules/CompactDSU_Cryo_Mk2_Atlas</texPath>
+    </graphicData>
+    <uiIconPath>PRFC/CompactDSU/Modules/CompactDSU_Cryo_Mk2_Icon</uiIconPath>
+    <replaceTags>
+      <li>PRFC_CryoModule</li>
+    </replaceTags>
+    <costList>
+      <PRF_MachineFrame_II>1</PRF_MachineFrame_II>
+      <PRF_ElectronicChip_II>1</PRF_ElectronicChip_II>
+      <Plasteel>40</Plasteel>
+    </costList>
+    <modExtensions>
+      <li Class="ProjectRimFactoryCompact.DefModExtension_DSUModule">
+        <moduleType>Cryo</moduleType>
+        <tier>2</tier>
+        <animParts>
+          <li><texPath>PRFC/CompactDSU/Modules/CompactDSU_Cryo_Mk2_Fan</texPath><speed>5</speed><offset>(-0.0781, -0.1031)</offset></li>
+          <li><texPath>PRFC/CompactDSU/Modules/CompactDSU_Cryo_Mk2_FanGrille</texPath><speed>0</speed><offset>(-0.0781, -0.1031)</offset></li>
+        </animParts>
+        <extraPower>250</extraPower>
+        <sterilise>true</sterilise>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

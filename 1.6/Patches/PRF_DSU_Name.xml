@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Gives PRF's digital storage unit a Name so the compact DSU can inherit from it: same recipe,
+  stats, storage settings and Lite Mode changes as PRF's DSU, kept in sync when PRF updates.
+-->
+<Patch>
+  <Operation Class="PatchOperationAttributeAdd">
+    <xpath>Defs/ThingDef[defName="PRF_DigitalStorageUnit_I"]</xpath>
+    <attribute>Name</attribute>
+    <value>PRFC_DSU_Parent</value>
+  </Operation>
+</Patch>

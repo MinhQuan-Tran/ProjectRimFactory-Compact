@@ -1,0 +1,18 @@
+<Project>
+  <!-- Shared settings for both builds. Change PRFModDir if Project RimFactory Revived is installed somewhere else
+       (it is the folder that contains PRF's About, Assemblies and 1.6 folders). -->
+  <PropertyGroup>
+    <PRFModDir Condition="'$(PRFModDir)' == ''">D:\Games\RimWorld.v1.7.5000\RimWorld\Mods\2033979700</PRFModDir>
+    <AssemblyName>ProjectRimFactoryCompact</AssemblyName>
+    <RootNamespace>ProjectRimFactoryCompact</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\**\*.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,27 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12503.80 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProjectRimFactoryCompact.1.6", "ProjectRimFactoryCompact.1.6\ProjectRimFactoryCompact.1.6.csproj", "{6C2A6E10-1F4B-4C1A-9D2B-16A0C0F00016}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProjectRimFactoryCompact.1.7", "ProjectRimFactoryCompact.1.7\ProjectRimFactoryCompact.1.7.csproj", "{6C2A6E10-1F4B-4C1A-9D2B-16A0C0F00017}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6C2A6E10-1F4B-4C1A-9D2B-16A0C0F00016}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C2A6E10-1F4B-4C1A-9D2B-16A0C0F00016}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C2A6E10-1F4B-4C1A-9D2B-16A0C0F00016}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C2A6E10-1F4B-4C1A-9D2B-16A0C0F00016}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C2A6E10-1F4B-4C1A-9D2B-16A0C0F00017}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C2A6E10-1F4B-4C1A-9D2B-16A0C0F00017}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C2A6E10-1F4B-4C1A-9D2B-16A0C0F00017}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C2A6E10-1F4B-4C1A-9D2B-16A0C0F00017}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  1.6/ holds the XML (defs, patches) and is shared by both game versions.
+  The DLL is built twice: Bin/1.6 for RimWorld 1.6 (.NET Framework) and Bin/1.7 for 1.7 (.NET 10).
+-->
+<loadFolders>
+  <v1.6>
+    <li>/</li>
+    <li>1.6</li>
+    <li>Bin/1.6</li>
+  </v1.6>
+  <v1.7>
+    <li>/</li>
+    <li>1.6</li>
+    <li>Bin/1.7</li>
+  </v1.7>
+</loadFolders>
