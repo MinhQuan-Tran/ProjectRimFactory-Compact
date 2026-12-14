@@ -1,4 +1,5 @@
-﻿# Builds a clean copy of the mod for uploading to the Steam Workshop.
+﻿# Builds a clean copy of the mod for uploading to the Steam Workshop,
+# plus a zip of it for a GitHub release (Release\ProjectRimFactory-Compact-<version>.zip).
 # Only the files the game needs are copied; Source, Tools, Images and the docs stay out.
 #
 # Usage (from the repo folder):
@@ -44,3 +45,18 @@ foreach ($dll in @("Bin\1.6\Assemblies\ProjectRimFactoryCompact.dll", "Bin\1.7\A
 
 $size = (Get-ChildItem $Destination -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
 Write-Host ("Release ready: {0} ({1:N1} MB)" -f $Destination, $size)
+
+# Zip for a GitHub release, named after <modVersion> in About.xml.
+# The zip leaves out PublishedFileId.txt, which only matters for Steam uploads.
+[xml]$about = Get-Content (Join-Path $repo "About\About.xml")
+$version = $about.ModMetaData.modVersion
+if (-not $version) { $version = "dev" }
+$zip = Join-Path (Split-Path $Destination -Parent) ("ProjectRimFactory-Compact-{0}.zip" -f $version)
+$staging = Join-Path ([IO.Path]::GetTempPath()) ("PRFC-zip-" + [guid]::NewGuid())
+$inner = Join-Path $staging (Split-Path $Destination -Leaf)
+Copy-Item $Destination -Destination $inner -Recurse
+Remove-Item (Join-Path $inner "About\PublishedFileId.txt") -ErrorAction SilentlyContinue
+if (Test-Path $zip) { Remove-Item $zip -Force }
+Compress-Archive -Path $inner -DestinationPath $zip
+Remove-Item $staging -Recurse -Force
+Write-Host ("Zip ready: {0}" -f $zip)
