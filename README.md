@@ -4,7 +4,7 @@
 
 Space-saving storage and logistics for [Project RimFactory Revived](https://github.com/zymex22/Project-RimFactory-Revived), for bases and ships where every tile counts. Designed for PRF Lite Mode.
 
-**GitHub:** 
+**GitHub:** [Project RimFactory - Compact](https://github.com/MinhQuan-Tran/ProjectRimFactory-Compact)
 
 ## Features
 

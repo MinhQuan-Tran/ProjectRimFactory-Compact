@@ -7,3 +7,6 @@ Source/**/obj/
 
 # Texture previews (Tools/Textures/preview.py)
 preview_*.png
+
+# Clean copy for Steam (Tools/make_release.ps1)
+Release/
