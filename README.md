@@ -43,6 +43,11 @@ Space-saving storage and logistics for [Project RimFactory Revived](https://gith
 - Compact unit capacity, as a share of a normal unit (10-100%, default 50%).
 - Module animations on or off.
 
+## Adding and removing mid-game
+
+- **Adding:** safe at any time.
+- **Removing:** deconstruct every compact unit, module and wall I/O port first, so you get the materials back and the units drop their items. Then save, disable the mod and load. If you remove it without doing this, those buildings vanish with no refund, their stored items are left in a pile on each unit's tile, and PRF I/O ports bound to a compact unit need binding again.
+
 ## Credits
 
 Built on Project RimFactory Revived (MIT); it uses PRF's code and art while the game runs and doesn't copy them. The wall mounting follows the core wall lamp and the [Replimat](https://github.com/sumghai/Replimat) Wall Terminal. Licensed under MIT.
