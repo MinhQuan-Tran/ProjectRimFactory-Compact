@@ -9,7 +9,15 @@
     <li>1.6</li>
     <li>1.7</li>
   </supportedVersions>
-  <description>Space-saving Project RimFactory Revived logistics and storage. Designed for PRF Lite Mode.\n\n- Wall-mounted I/O ports: they hang on a wall like the vanilla wall lamp and work on the tile in front of it.\n- Compact digital storage unit: a 1x1 DSU (half a normal DSU's capacity by default, adjustable in the mod settings) with upgrade modules that chain from its sides: a power core (Mk I-IV; at Mk IV the unit needs no power at all), repair nanites (Mk I-IV) and a cryo module (Mk I-II). Units can be linked into storage networks so one I/O port reaches them all, and goods bought from orbital traders are delivered straight into them.</description>
+  <description>Space-saving storage and logistics for Project RimFactory Revived, for bases and ships where every tile counts.
+
+- Wall I/O ports: PRF's I/O ports that hang on a wall and work on the tile in front, so the floor stays free.
+- Compact digital storage unit: a 1x1 storage unit with half a PRF unit's capacity by default (adjustable in the mod settings).
+- Upgrade modules: chain power cores (Mk I-IV; at Mk IV the unit needs no power), repair nanites (Mk I-IV) and cryo modules (Mk I-II) from the unit's sides.
+- Storage networks: link units so one I/O port reaches all their items.
+- Orbital trade: goods bought from orbital traders go straight into storage.
+
+Requires Harmony and Project RimFactory Revived. Odyssey is optional.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
@@ -21,10 +29,6 @@
       <packageId>spdskatr.projectrimfactory</packageId>
       <displayName>Project RimFactory Revived</displayName>
       <steamWorkshopUrl>steam://url/CommunityFilePage/2033979700</steamWorkshopUrl>
-    </li>
-    <li>
-      <packageId>ludeon.rimworld.odyssey</packageId>
-      <displayName>Odyssey</displayName>
     </li>
   </modDependencies>
   <loadAfter>

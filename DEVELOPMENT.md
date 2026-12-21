@@ -30,7 +30,7 @@ Because the port's own tile is the floor tile, PRF's I/O port code works unchang
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `PRFC_CompactDSU`             | 1x1 DSU, child of PRF's `PRF_DigitalStorageUnit_I`                                                                                                                    |
 | `PRFC_DSUModule_<Type>_Mk<N>` | Upgrade modules: `PowerCore` (Mk I-IV), `RepairNanites` (Mk I-IV), `Cryo` (Mk I-II)                                                                                   |
-| `PRFC_CompactStorage`         | Research (Automation tab, Spacer, 3000). Needs PRF's improved wireless storage, Odyssey's basic gravtech and a multi-analyzer. Unlocks the DSU and every module tier. |
+| `PRFC_CompactStorage`         | Research (Automation tab, Spacer, 3000). Needs PRF's improved wireless storage, Odyssey's basic gravtech (only when Odyssey is active, via `MayRequire`) and a multi-analyzer. Unlocks the DSU and every module tier. |
 
 **The unit.** `1.6/Patches/PRF_DSU_Name.xml` gives PRF's DSU a `Name`, so the compact DSU inherits its recipe, stats, storage settings and Lite Mode changes. PRF's DSU has a base draw of 0 W and uses 10 W per stored stack; the compact DSU keeps that. Its capacity is PRF's DSU limit (PRF's own setting) times the ratio in this mod's settings (10-100%, default 50% = 384 stacks). The limit is applied at startup and whenever the slider moves, and spawned units pick it up at once.
 

@@ -12,7 +12,8 @@
     <researchViewY>1.9</researchViewY>
     <prerequisites>
       <li>PRF_StorageIO_II</li>
-      <li>BasicGravtech</li>
+      <!-- Only when Odyssey is active; without it the research needs PRF storage alone. -->
+      <li MayRequire="Ludeon.RimWorld.Odyssey">BasicGravtech</li>
     </prerequisites>
     <requiredResearchFacilities>
       <li>MultiAnalyzer</li>

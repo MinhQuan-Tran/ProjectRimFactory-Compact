@@ -2,7 +2,7 @@
 
 ![Project RimFactory - Compact](About/Preview.png)
 
-Space-saving storage and logistics for [Project RimFactory Revived](https://github.com/zymex22/Project-RimFactory-Revived), for bases and ships where every tile counts. Designed for PRF Lite Mode.
+Space-saving storage and logistics for [Project RimFactory Revived](https://github.com/zymex22/Project-RimFactory-Revived), for bases and ships where every tile counts.
 
 **GitHub:** [Project RimFactory - Compact](https://github.com/MinhQuan-Tran/ProjectRimFactory-Compact)
 
@@ -29,14 +29,14 @@ Space-saving storage and logistics for [Project RimFactory Revived](https://gith
 
 ## Requirements
 
-- RimWorld 1.6 or 1.7 with Odyssey
+- RimWorld 1.6 or 1.7 (Odyssey optional)
 - [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)
 - [Project RimFactory Revived](https://steamcommunity.com/sharedfiles/filedetails/?id=2033979700) (load this mod after it)
 
 ## Getting started
 
 - The wall I/O ports use PRF's I/O port research and cost.
-- The compact unit and every module tier unlock with the **compact holographic storage** research (after PRF's improved wireless storage and Odyssey's basic gravtech; needs a multi-analyzer).
+- The compact unit and every module tier unlock with the **compact holographic storage** research (after PRF's improved wireless storage, plus basic gravtech if Odyssey is active; needs a multi-analyzer).
 
 ## Mod settings
 
