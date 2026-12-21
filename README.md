@@ -8,6 +8,10 @@ Space-saving storage and logistics for [Project RimFactory Revived](https://gith
 
 ## Features
 
+![In-game](Images/InGame_1.gif)
+
+![In-game](Images/InGame_2.gif)
+
 ![Compact storage unit](Images/1_CompactDSU.png)
 
 ![Power core](Images/2_PowerCore.png)
